@@ -1,0 +1,41 @@
+{
+  "dev": {
+    "profile": "esrich",
+    "url": "https://esrich.maps.arcgis.com"
+  },
+  "prod": {
+    "profile": "smartgeohub",
+    "url": "https://smartgeohub.maps.arcgis.com"
+  },
+  "experience": {
+    "dev": "a80874bf1e3e46b1a0416a6f497c47ec",
+    "prod": "5d8b2e3171814241a8cc4ac91d010f21"
+  },
+  "items": {
+    "1fa5c5e880e24f0b9eb83a8099f2bab0": {
+      "prod": "c00f5dbb2fe647a1830b18daa41950ea",
+      "title": "Parkplatzinventar Zürich",
+      "type": "Feature Service"
+    },
+    "72603c2eea7541d18b91bbc8d05dddcc": {
+      "prod": "c8b720ec29de43e3b8d37fa8d4c87088",
+      "title": "Veloparkplätze",
+      "type": "Feature Service"
+    },
+    "4dfeebf2b4df4a78a9767f32e3dd9dae": {
+      "prod": "dedb7c2b7de04c5b8ebc02f7e6c23a91",
+      "title": "ÖV Haltestellen Zürich",
+      "type": "Feature Service"
+    },
+    "cb5f2601e4de4b30ad27092c2f69c66e": {
+      "prod": "827b27dff2db41f3a1297e803ec26b2f",
+      "title": "Kindertagesstätte",
+      "type": "Feature Service"
+    },
+    "9eec73816e2c4b6f89df2d062992e66e": {
+      "prod": "58103a87961648f78283655701f4c150",
+      "title": "Arcade Demo - School",
+      "type": "Web Map"
+    }
+  }
+}

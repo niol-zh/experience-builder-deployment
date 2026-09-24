@@ -1,0 +1,23 @@
+{
+  "_source": "https://www.stadt-zuerich.ch/content/cd/de/index.html + stzh-components.css 4.13.0 design tokens",
+  "brand": "Stadt Zürich",
+  "primary": "#0F05A0",
+  "primary_name": "Züriblau (RGB 15 5 160, Pantone Blue 072)",
+  "link": "#0353DC",
+  "link_name": "Kobaltblau 60",
+  "text_on_primary": "#ffffff",
+  "text": "#2A2A2A",
+  "surface": "#ffffff",
+  "surface_alt": "#F4F4F4",
+  "border": "#D2D2D2",
+  "accents": {
+    "oev": "#0076AA",
+    "velo": "#009755",
+    "parking": "#F18830",
+    "warn": "#E22D53"
+  },
+  "logo_url": "https://www.stadt-zuerich.ch/content/dam/corporate-design/de/logos/stadt-zuerich.svg",
+  "font": "Helvetica Neue LT Pro (Heavy/Medium); Office fallback Arial",
+  "font_substitute_in_exb": "Arial / Helvetica — corporate webfont cannot be loaded into Experience Builder",
+  "tone": "light"
+}

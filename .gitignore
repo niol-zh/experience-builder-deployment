@@ -1,0 +1,25 @@
+# Credentials -- never commit.
+# _gis.py reads ../env.txt as a fallback; keep it out even if it moves in here.
+env.txt
+*.env
+
+# Written by the deploy tooling
+backups/
+deploy_out.json
+
+# Written by build_app.py / upload_logos.py
+draft_out.json
+backup_resources.zip
+_logo_tmp/
+
+# Local machine settings
+.claude/settings.local.json
+
+# Python
+__pycache__/
+*.py[cod]
+
+# OS / OneDrive
+.DS_Store
+Thumbs.db
+desktop.ini
