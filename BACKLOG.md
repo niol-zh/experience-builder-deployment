@@ -59,69 +59,6 @@ wanted (user, 2026-09-24).
 - Dry run has to show the old and the new summary per item, so the effect is visible before
   anything is written.
 
-## GitHub repository with documentation
-
-**Requirement.** Put the tooling in a GitHub repository and document it. The
-documentation covers the workflow, the set-up including prerequisites, and the
-limitations.
-
-**Repository**
-
-The project folder is not a git repository yet. Before the first commit, a
-`.gitignore` has to keep credentials and generated artefacts out:
-`env.txt` (plain-text user and password), `backups/`, `__pycache__/`,
-`deploy_out.json`, `draft_out.json`, `_logo_tmp/`, `backup_resources.zip`.
-`deploy_map.json` holds only item ids and org URLs, no secrets, and belongs in
-the repository -- it is the record of which dev item maps to which prod item.
-
-**Documentation -- workflow**
-
-- the release loop: `status` -> `sync-schema` -> `deploy-app --dry-run` ->
-  `deploy-app` -> check the draft in the Builder -> `deploy-app --publish`
-- `clone-once` as the one-time first transfer, and why it refuses a second run
-- `restore --from backups/…` as the only way back
-- running it from a notebook: `exb_notebook`, `exb_deploy_notebook.ipynb`
-- the draft / published split, since every command's behaviour follows from it
-
-**Documentation -- set-up and prerequisites**
-
-- Python with `arcgis` 2.4.3 (ArcGIS Pro conda environment or standalone)
-- two stored ArcGIS profiles, and how to seed them once with
-  `GIS(url, user, pwd, profile=...)`; credentials never live in the repository
-- the shape of `deploy_map.json` and what each field means
-- the rights needed in both orgs: ownership of the prod experience item to write
-  it, and create rights for the initial clone
-- hosted ArcGIS Online notebooks have no profile store, so GIS objects are passed
-  in instead
-
-**Documentation -- limitations**
-
-Worth writing down explicitly, because each one cost time to establish:
-
-- `clone_items` cannot be reused for a release: always a new item id and URL.
-  `preserve_item_id` is Enterprise-only and disabled for ArcGIS Online.
-- `WebExperience.upload()` is for local Developer Edition configs and also
-  creates a new item. `Item.remap_data()` needs `force=True` across orgs, which
-  skips validation.
-- ArcGIS Online has no revert for an item. The backup taken before each write is
-  the only rollback.
-- The prod web map has to be a clone of the dev one, or its internal layer ids
-  differ and every `dataSource_N-<layerid>` binding fails silently. `deploy-app`
-  validates this and refuses.
-- Schema changes ArcGIS Online cannot make: rename a field, change its type or
-  length, change `nullable` once data exists. Deleting a field destroys the
-  column, so it is reported and never executed.
-- Hosted feature layer views do not inherit new fields automatically.
-- An added field is NULL on existing rows unless its default carries the
-  `WITH VALUES` suffix.
-- Experience Builder creates `exb_*` indexes on the underlying layers by itself,
-  so "I only changed the app" can still mean the schema moved.
-- The tooling reads `WebExperience._draft`, a private attribute: there is no
-  public setter in 2.4.3. It also depends on the `config/config.json` resource
-  path and the `status:` typeKeyword semantics, both internal to the API.
-- Not covered yet, see the items below: syncing the prod web map, and cloning
-  data sources that were added to the app after the first transfer.
-
 ## Clone new data sources into prod before the app is updated
 
 **Requirement.** The dev experience has been extended with new feature services /
@@ -193,3 +130,16 @@ run, never a step `deploy-app` carries out on its own. Whoever maintains the pro
 cartography decides when the dev web map may overwrite it. It sits alongside
 `clone-data` above rather than being replaced by it: `clone-data` adds what is
 missing, `sync-webmap` updates what is already there.
+
+---
+
+# Done
+
+## GitHub repository with documentation
+
+Done 2026-09-24 -- https://github.com/niol-zh/experience-builder-deployment (private).
+
+`README.md` plus `docs/SETUP.md`, `docs/WORKFLOW.md` and `docs/LIMITATIONS.md`.
+`.gitignore` keeps `env.txt`, `backups/`, `deploy_out.json`, `draft_out.json`,
+`backup_resources.zip`, `_logo_tmp/`, `__pycache__/` and `.claude/settings.local.json`
+out; `deploy_map.json` is committed, as planned.
