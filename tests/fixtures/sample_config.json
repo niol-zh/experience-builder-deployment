@@ -1,0 +1,52 @@
+{
+ "exbVersion": "1.21.0",
+ "attributes": {
+  "portalUrl": "https://devorg.maps.arcgis.com"
+ },
+ "dataSources": {
+  "dataSource_1": {
+   "id": "dataSource_1",
+   "type": "WEB_MAP",
+   "sourceLabel": "Demo Map",
+   "itemId": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "portalUrl": "https://devorg.maps.arcgis.com"
+  }
+ },
+ "pages": {
+  "home": {
+   "layout": {
+    "LARGE": "layout_1"
+   }
+  }
+ },
+ "layouts": {
+  "layout_1": {
+   "order": ["slot_1", "slot_2"],
+   "content": {
+    "slot_1": {"widgetId": "widget_1"},
+    "slot_2": {"widgetId": "widget_2"}
+   }
+  }
+ },
+ "widgets": {
+  "widget_1": {
+   "id": "widget_1",
+   "uri": "widgets/arcgis/arcgis-map/",
+   "useDataSources": [
+    {"dataSourceId": "dataSource_1", "mainDataSourceId": "dataSource_1"}
+   ]
+  },
+  "widget_2": {
+   "id": "widget_2",
+   "uri": "widgets/arcgis/table/",
+   "useMapWidgetIds": ["widget_1"],
+   "useDataSources": [
+    {
+     "dataSourceId": "dataSource_1-17ab-layer-3",
+     "mainDataSourceId": "dataSource_1-17ab-layer-3",
+     "rootDataSourceId": "dataSource_1"
+    }
+   ]
+  }
+ }
+}

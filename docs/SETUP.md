@@ -4,7 +4,7 @@
 
 - **Python with `arcgis` 2.4.3.** The ArcGIS Pro conda environment
   (`…\ArcGIS\Pro\bin\Python\envs\arcgispro-py3`) works as is; a standalone install of the
-  ArcGIS API for Python does too. `arcpy` is **not** needed — `_orgs.py` stubs it out before
+  ArcGIS API for Python does too. `arcpy` is **not** needed — `exbdeploy/orgs.py` stubs it out before
   importing `arcgis`, so the tooling runs in a shell without a Pro licence.
 - **Two ArcGIS Online subscriptions**, one developer and one production.
 - **Rights in both orgs:**
@@ -77,8 +77,8 @@ The record of which dev item corresponds to which prod item. It holds item ids a
 python exb_deploy.py init-map
 ```
 
-The first run writes a template, pre-filling `experience.dev` from `app_item_id.txt` if that
-file is present. Fill in the profiles and URLs, then run it again: it signs in, finds the prod
+The first run writes a template; `deploy_map.example.json` shows a filled-in one. Fill in
+the profiles, URLs and `experience.dev`, then run it again: it signs in, finds the prod
 experience by title if `experience.prod` is still empty, and walks the dev config's data
 sources — including the feature services behind each web map — proposing a prod counterpart
 for each one. It is idempotent; a second run only asks about what is still missing.
@@ -103,8 +103,8 @@ prod = exb.sign_in("https://yourprod.maps.arcgis.com") # prompts, never stores
 exb.status(dev, prod)
 ```
 
-Upload `exb_deploy.py`, `exb_notebook.py`, `_orgs.py`, `_itemmap.py`, `_exbcfg.py`,
-`_schema.py` and `deploy_map.json` to `/arcgis/home`. The Standard runtime is enough — the
+Upload `exb_deploy.py`, `exb_notebook.py`, the `exbdeploy/` folder and
+`deploy_map.json` to `/arcgis/home`. The Standard runtime is enough — the
 tooling only imports `arcgis.gis.GIS` and `arcgis.features.FeatureLayerCollection`.
 
 In an ArcGIS Pro notebook nothing needs uploading; point `sys.path` at the project folder and

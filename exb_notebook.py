@@ -21,7 +21,7 @@ Set confirm=False for a scheduled notebook, where nobody is there to answer.
 from types import SimpleNamespace
 
 import exb_deploy
-from _orgs import DeployError  # re-exported so callers can catch it
+from exbdeploy.orgs import DeployError  # re-exported so callers can catch it
 
 __all__ = ["sign_in", "status", "init_map", "deploy_app", "sync_schema",
            "restore", "DeployError"]

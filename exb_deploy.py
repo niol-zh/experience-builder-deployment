@@ -24,11 +24,12 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-import _exbcfg as exbcfg  # noqa: E402
-import _itemmap as imap  # noqa: E402
-import _schema as schema  # noqa: E402
-from _orgs import (DeployError, can_prompt, connect,  # noqa: E402  (stubs arcpy)
-                   connect_pair, die, use_utf8_stdout)
+from exbdeploy.orgs import (DeployError, can_prompt,  # noqa: E402 (stubs arcpy)
+                            connect, connect_pair, die, use_utf8_stdout)
+from exbdeploy import __version__  # noqa: E402
+from exbdeploy import appconfig as exbcfg  # noqa: E402
+from exbdeploy import itemmap as imap  # noqa: E402
+from exbdeploy import schema  # noqa: E402
 
 use_utf8_stdout()
 
@@ -162,23 +163,14 @@ def _services_in_webmap(item):
 
 
 def cmd_init_map(args):
-    path = Path(args.map) if args.map else imap.MAP_PATH
+    path = Path(args.map) if args.map else imap.default_map_path()
     if not path.exists():
-        template = json.loads(json.dumps(imap.TEMPLATE))
-        app_id = HERE / "app_item_id.txt"
-        if app_id.exists():
-            template["experience"]["dev"] = app_id.read_text(encoding="utf-8").strip()
-        path.write_text(json.dumps(template, indent=2, ensure_ascii=False),
+        path.write_text(json.dumps(imap.TEMPLATE, indent=2, ensure_ascii=False),
                         encoding="utf-8")
         print(f"wrote template {path}")
-        if template["experience"]["dev"]:
-            print(f"  experience.dev taken from app_item_id.txt: "
-                  f"{template['experience']['dev']}")
-        todo = ["prod.profile", "prod.url", "experience.prod"]
-        if not template["experience"]["dev"]:
-            todo.insert(0, "experience.dev")
-        print(f"  fill in {', '.join(todo)},")
-        print("  then run init-map again to map the data sources")
+        print("  fill in dev.profile, dev.url, prod.profile, prod.url and")
+        print("  experience.dev, then run init-map again to map the data sources")
+        print("  deploy_map.example.json shows a filled-in file")
         return 0
 
     cfg = imap.load(path)
@@ -652,6 +644,8 @@ def cmd_restore(args):
 # ------------------------------------------------------------------------ cli
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--version", action="version",
+                    version=f"exb-deploy {__version__}")
     ap.add_argument("--map", help="path to deploy_map.json")
     sub = ap.add_subparsers(dest="cmd", required=True)
 

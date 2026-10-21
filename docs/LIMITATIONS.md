@@ -32,7 +32,7 @@ silently, because the config stays structurally valid.
 
 `deploy-app` validates this and refuses rather than shipping a broken app. If that validation
 starts failing the fix is not to loosen the check; it is to re-clone the prod web map, or to
-build the layer-id remapping parked in `BACKLOG.md`.
+build the layer-id remapping parked in [BACKLOG.md](../BACKLOG.md).
 
 ## Schema changes
 
@@ -98,7 +98,7 @@ arrays, which is the usual source of this.
 
 ## Not covered yet
 
-See `BACKLOG.md`:
+See [BACKLOG.md](../BACKLOG.md):
 
 - item details and a deployment timestamp in the item summary
 - cloning data sources added to the app after the first transfer

@@ -1,0 +1,4 @@
+# ArcGIS API for Python. Developed and verified against 2.4.3.
+# The tooling depends on a few API internals (see docs/LIMITATIONS.md), so pin
+# the minor version rather than tracking the latest release.
+arcgis>=2.4,<2.5

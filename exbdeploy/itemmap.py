@@ -9,10 +9,16 @@ import json
 import re
 from pathlib import Path
 
-from _orgs import can_prompt, die
+from .orgs import can_prompt, die
 
-HERE = Path(__file__).resolve().parent
-MAP_PATH = HERE / "deploy_map.json"
+ROOT = Path(__file__).resolve().parent.parent
+MAP_PATH = ROOT / "deploy_map.json"
+
+
+def default_map_path():
+    """deploy_map.json in the working directory, else next to the package."""
+    local = Path.cwd() / "deploy_map.json"
+    return local if local.exists() else MAP_PATH
 
 TEMPLATE = {
     "dev": {"profile": "esrich", "url": "https://esrich.maps.arcgis.com"},
@@ -28,7 +34,7 @@ def _norm(s):
 
 # ----------------------------------------------------------------- file access
 def load(path=None):
-    p = Path(path) if path else MAP_PATH
+    p = Path(path) if path else default_map_path()
     if not p.exists():
         die(f"no mapping file at {p}\n  run:  python exb_deploy.py init-map")
     cfg = json.loads(p.read_text(encoding="utf-8"))
@@ -37,7 +43,7 @@ def load(path=None):
 
 
 def save(cfg, path=None):
-    p = Path(path or cfg.get("_path") or MAP_PATH)
+    p = Path(path or cfg.get("_path") or default_map_path())
     out = {k: v for k, v in cfg.items() if not k.startswith("_")}
     p.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     return p

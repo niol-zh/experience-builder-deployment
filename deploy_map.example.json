@@ -1,0 +1,26 @@
+{
+  "dev": {
+    "profile": "my_dev_profile",
+    "url": "https://devorg.maps.arcgis.com"
+  },
+  "prod": {
+    "profile": "my_prod_profile",
+    "url": "https://prodorg.maps.arcgis.com"
+  },
+  "experience": {
+    "dev": "0123456789abcdef0123456789abcdef",
+    "prod": "fedcba9876543210fedcba9876543210"
+  },
+  "items": {
+    "11111111111111111111111111111111": {
+      "prod": "22222222222222222222222222222222",
+      "title": "Demo Web Map",
+      "type": "Web Map"
+    },
+    "33333333333333333333333333333333": {
+      "prod": "44444444444444444444444444444444",
+      "title": "Demo Feature Service",
+      "type": "Feature Service"
+    }
+  }
+}

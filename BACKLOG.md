@@ -34,7 +34,7 @@ item. Two consequences to accept:
   edited by hand in the ArcGIS Online UI carry no stamp.
 
 Since the stamping logic is shared by five commands, it belongs in one helper (alongside
-`backup()` in `_exbcfg.py`) rather than being repeated per command.
+`backup()` in `exbdeploy/appconfig.py`) rather than being repeated per command.
 
 **One timestamp only -- no release history.** The summary carries the time of the *last*
 update and nothing else. Each run overwrites the previous stamp in place, so the summary

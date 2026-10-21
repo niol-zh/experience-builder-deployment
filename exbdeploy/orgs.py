@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Session plumbing: arcpy stub, environment detection, and dual-org sign-in.
 
-Generalises the single-org helper in _gis.py to named profiles, so a dev and a
+Generalises the single-org helper in examples/stadt-zuerich/_gis.py to named profiles, so a dev and a
 prod connection can be held at the same time. Credentials never live in the
 repo: they come from a stored ArcGIS profile. A plain-text env file is only used
 when an org explicitly names one in deploy_map.json, as a one-time fallback that
@@ -19,7 +19,7 @@ from pathlib import Path  # noqa: E402  (stubs arcpy first)
 
 from arcgis.gis import GIS  # noqa: E402
 
-HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent  # the project root
 
 
 class DeployError(SystemExit):
@@ -93,7 +93,7 @@ def connect(profile, url=None, env_file=None):
 
     env = Path(env_file)
     if not env.is_absolute():
-        env = (HERE / env).resolve()
+        env = (ROOT / env).resolve()
     if not env.exists():
         die(f"profile {profile!r} is not usable and {env} does not exist.\n{hint}")
     if not url:

@@ -1,7 +1,7 @@
 # exb-deploy
 
-Release an ArcGIS Experience Builder app from a developer ArcGIS Online subscription
-into a production one — **without ever changing the app's URL**.
+Release an ArcGIS Experience Builder app from a developer ArcGIS Online
+subscription into a production one — **without ever changing the app's URL**.
 
 ## The problem
 
@@ -24,24 +24,55 @@ A Web Experience stores its configuration in **two** places, and they have to mo
 Writing only one of them produces an app that still runs but refuses to open in the Builder —
 the state Esri documents as KB 000033170. Every command here writes both, or neither.
 
-## Quick start
+## Install
 
 ```bash
-python exb_deploy.py status                 # read-only health check, run this first
-python exb_deploy.py sync-schema            # report schema drift, writes nothing
-python exb_deploy.py deploy-app --dry-run   # validate the release, writes nothing
-python exb_deploy.py deploy-app             # draft only, live URL unchanged
-python exb_deploy.py deploy-app --publish   # go live
+pip install -r requirements.txt
 ```
+
+Needs Python with the ArcGIS API for Python 2.4.x. The ArcGIS Pro conda environment works as
+is. `arcpy` is **not** required — it is stubbed out before `arcgis` is imported, so this runs
+in a shell without a Pro licence.
+
+## Quick start
+
+1. Store a sign-in profile for each org, once:
+
+   ```python
+   from arcgis.gis import GIS
+   GIS("https://devorg.maps.arcgis.com",  "<user>", "<pwd>", profile="my_dev_profile")
+   GIS("https://prodorg.maps.arcgis.com", "<user>", "<pwd>", profile="my_prod_profile")
+   ```
+
+2. Create the mapping file. `deploy_map.example.json` shows a filled-in one.
+
+   ```bash
+   python exb_deploy.py init-map
+   ```
+
+3. Check that both orgs answer:
+
+   ```bash
+   python exb_deploy.py status
+   ```
+
+4. If the app has never been transferred, do the one-time clone:
+
+   ```bash
+   python exb_deploy.py clone-once --dry-run
+   ```
+
+5. From then on, every release:
+
+   ```bash
+   python exb_deploy.py sync-schema            # report schema drift
+   python exb_deploy.py deploy-app --dry-run   # validate, write nothing
+   python exb_deploy.py deploy-app             # draft only, live URL unchanged
+   python exb_deploy.py deploy-app --publish   # go live
+   ```
 
 Nothing is written until you drop `--dry-run`, and the live app is untouched until you pass
 `--publish`.
-
-## Documentation
-
-- **[docs/SETUP.md](docs/SETUP.md)** — requirements, sign-in profiles, `deploy_map.json`
-- **[docs/WORKFLOW.md](docs/WORKFLOW.md)** — every command, the release loop, rollback, notebooks
-- **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)** — what this cannot do, and why
 
 ## Commands
 
@@ -54,23 +85,41 @@ Nothing is written until you drop `--dry-run`, and the live app is untouched unt
 | `sync-schema` | Diff feature service schemas; apply additive changes. |
 | `restore` | Roll the prod experience back to a backup. |
 
-## Project layout
+`--help` works on every subcommand. `--version` prints the release.
 
-| File | Role |
-|---|---|
-| `exb_deploy.py` | CLI entry point, all subcommands and console output |
-| `exb_notebook.py` | Notebook front end — pass `GIS` objects instead of profiles |
-| `exb_deploy_notebook.ipynb` | Ready-to-run notebook, destructive steps behind flags |
-| `_orgs.py` | arcpy stub, environment detection, dual-org sign-in |
-| `_itemmap.py` | `deploy_map.json` and the prompts that fill it |
-| `_exbcfg.py` | Read, re-point, validate and write an experience config |
-| `_schema.py` | Feature service schema diff and additive apply |
-| `deploy_map.json` | Which dev item maps to which prod item. Holds no secrets. |
-| `BACKLOG.md` | Requirements not built yet |
+## Documentation
 
-`build_app.py`, `upload_logos.py`, `_gis.py`, `ci_spec.json` and `stzh_palette.json` are a
-separate concern: they *build* the app's config in the dev org from a corporate design spec.
-They are unrelated to releasing it and keep working untouched.
+- **[docs/SETUP.md](docs/SETUP.md)** — requirements, sign-in profiles, `deploy_map.json`
+- **[docs/WORKFLOW.md](docs/WORKFLOW.md)** — every command and flag, the release loop, rollback
+- **[docs/LIMITATIONS.md](docs/LIMITATIONS.md)** — what this cannot do, and why
+- **[CHANGELOG.md](CHANGELOG.md)** — what changed per release
+- **[BACKLOG.md](BACKLOG.md)** — requirements not built yet
+
+## Repository layout
+
+```
+exb_deploy.py                  CLI entry point
+exb_notebook.py                notebook API — takes GIS objects, not profiles
+deploy_map.json                which dev item maps to which prod item
+deploy_map.example.json        template for a new setup
+
+exbdeploy/                     the package internals
+  orgs.py                      arcpy stub, environment detection, sign-in
+  itemmap.py                   deploy_map.json and the prompts that fill it
+  appconfig.py                 read, re-point, validate, write an app config
+  schema.py                    feature service schema diff and additive apply
+
+docs/                          setup, workflow, limitations
+notebooks/                     ready-to-run release notebook
+tests/                         offline test suite, no credentials needed
+examples/stadt-zuerich/        worked example: building an app config in dev
+```
+
+Run the tests any time — they stub both orgs and touch nothing:
+
+```bash
+python tests/test_offline.py
+```
 
 ## Safety
 

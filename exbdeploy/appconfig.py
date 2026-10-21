@@ -167,7 +167,7 @@ def rewrite(cfg, dev_gis, prod_gis, pairs, drop_children=False):
 def check_structure(cfg):
     """Dangling widget / layout / page / data source references.
 
-    Generalised from check() in build_app.py:669 -- no hardcoded widget ids and
+    Generalised from check() in examples/stadt-zuerich/build_app.py:669 -- no hardcoded widget ids and
     no exbVersion assertion, since the version travels with the release.
     """
     problems = []

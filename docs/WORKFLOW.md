@@ -182,5 +182,5 @@ exb.restore(prod, "backups/backup_prod_….zip", publish=True, confirm=False)
 Set `confirm=False` for a scheduled notebook, where nobody is there to answer a prompt.
 Failures raise `exb.DeployError`, which subclasses `SystemExit` so the CLI still exits 1.
 
-`exb_deploy_notebook.ipynb` walks the whole release in 20 cells, with every destructive step
+`notebooks/exb_deploy_notebook.ipynb` walks the whole release in 20 cells, with every destructive step
 behind a flag that defaults to off — *Run All* cannot publish to production.
